@@ -1,0 +1,35 @@
+{
+  "name": "apex-subgraph-mongo-sync",
+  "version": "1.0.0",
+  "description": "script to sync subgraph candle data to mongodb",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "start:avax": "cross-env DEPLOY_ENV=avax npm run build && node dist/index.js",
+    "start:base": "cross-env DEPLOY_ENV=base npm run build && node dist/index.js",
+    "start:eth": "cross-env DEPLOY_ENV=eth npm run build && node dist/index.js",
+    "build": "tsc",
+    "dev": "npm run build && node dist/index.js",
+    "dev:avax": "npm run build && cross-env DEPLOY_ENV=avax node dist/index.js",
+    "dev:base": "npm run build && cross-env DEPLOY_ENV=base node dist/index.js",
+    "dev:eth": "npm run build && cross-env DEPLOY_ENV=eth node dist/index.js",
+    "mongo": "npm run build && cross-env DEPLOY_ENV=avax node dist/index_mongo_old.js",
+    "backfill": "npm run build && cross-env DEPLOY_ENV=avax node dist/backfillAnalytics.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.53.0",
+    "axios": "^1.6.8",
+    "dotenv": "^16.4.5",
+    "graphql-request": "^6.1.0",
+    "mongodb": "^6.6.1"
+  },
+  "devDependencies": {
+    "@types/axios": "^0.14.0",
+    "@types/node": "^20.12.10",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.4.5"
+  }
+}
